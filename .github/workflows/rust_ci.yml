@@ -20,6 +20,11 @@ jobs:
       zk_pow: ${{ steps.filter.outputs.common == 'true' || steps.filter.outputs.pearl_blake3_src == 'true' || steps.filter.outputs.zk_pow_src == 'true' }}
       py_pearl_mining: ${{ steps.filter.outputs.common == 'true' || steps.filter.outputs.pearl_blake3_src == 'true' || steps.filter.outputs.zk_pow_src == 'true' || steps.filter.outputs.py_pearl_mining_src == 'true' }}
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
           persist-credentials: false
@@ -48,6 +53,11 @@ jobs:
       run:
         working-directory: zk-pow
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
           persist-credentials: false
@@ -91,6 +101,11 @@ jobs:
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.zk_pow == 'true' || needs.detect-changes.outputs.pearl_blake3 == 'true' || needs.detect-changes.outputs.py_pearl_mining == 'true' }}
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
           submodules: recursive
@@ -154,6 +169,11 @@ jobs:
     needs: [zk-pow-tests, supporting-tests]
     if: always()
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - run: |
           result="${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 'failure' || 'success' }}"
           echo "Overall result: $result"
