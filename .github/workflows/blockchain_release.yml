@@ -21,6 +21,11 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       sha_short: ${{ steps.sha.outputs.sha_short }}
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
@@ -72,6 +77,11 @@ jobs:
       # inside docker/github-builder) which are not standard zips and break
       # extraction if downloaded. Fails if no matching artifact exists for the
       # commit (if_no_artifact_found).
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - name: Download tested binaries from blockchain_build.yml run
         uses: dawidd6/action-download-artifact@8305c0f1062bb0d184d09ef4493ecb9288447732 # v20
         with:
@@ -129,6 +139,11 @@ jobs:
       VERSION: ${{ needs.version.outputs.version }}
       SHA_SHORT: ${{ needs.version.outputs.sha_short }}
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@4d04d5d9486b7bd6fa91e7baf45bbb4f8b9deedd # v4.0.0
 
